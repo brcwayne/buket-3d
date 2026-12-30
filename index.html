@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buket Apartmanı 3B</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<main>
+  <canvas id="sahne" aria-label="Buket Apartmanı üç boyutlu modeli"></canvas>
+  <p id="hiza" hidden>Bugünkü yükseklik · 18,90 m</p>
+
+  <div id="ust">
+    <header>
+      <div class="baslik">
+        <h1>Buket Apartmanı</h1>
+        <p id="altBaslik">Bostanlı · Mevcut bina</p>
+      </div>
+      <button id="bilgiAc" type="button" aria-expanded="false" aria-controls="bilgi">Bilgi</button>
+    </header>
+
+    <div id="binalar" class="secim" role="group" aria-label="Gösterilen bina">
+      <button type="button" data-anahtar="bina" data-deger="eski">Bugün</button>
+      <button type="button" data-anahtar="bina" data-deger="yeni">Yeni bina</button>
+      <a href="plan.html">Kat planı</a>
+    </div>
+
+    <p id="ipucu">Döndürmek için sürükleyin, yaklaşmak için iki parmakla açın.</p>
+  </div>
+
+  <aside id="bilgi" hidden>
+    <div class="bilgiBaslik">
+      <span>Bina özeti</span>
+      <button id="bilgiKapat" type="button" aria-label="Bilgiyi kapat">×</button>
+    </div>
+    <dl>
+      <div><dt>Kat</dt><dd id="bilgiKat">Zemin (dükkân) + 6</dd></div>
+      <div><dt>Ada / parsel</dt><dd>2490 / 29</dd></div>
+      <div><dt>Yükseklik</dt><dd id="bilgiYukseklik">18,90 m (projeden)</dd></div>
+      <div><dt>Daire (normal kat)</dt><dd id="bilgiDaire">24 (kat başı 4) · tapuda 29 bölüm</dd></div>
+      <div><dt>Cephe</dt><dd id="bilgiCephe">yaklaşık 20,6 m</dd></div>
+      <div><dt>Derinlik</dt><dd>yaklaşık 22,4 m</dd></div>
+    </dl>
+    <p>Yeni bina bir taslaktır. 6. kat ruhsatlı kabul edildi; %20 artış henüz kesinleşmedi. Sayılar kaba hesaptır, mimar ve belediye onayı gerekir.</p>
+    <p>Konsept model. Balkon, pencere ve kapı yerleri “Kat planı” sayfasındaki planlardan alındı; yükseklikler mimari projeden, cam balkon, tente ve klima gibi ayrıntılar 2021–2022 fotoğraflarından yaklaşık olarak çizildi. İki blok seçeneğinde B Blok’un planı yoktur, yalnız kitle olarak gösterilir. Resmî proje yerine geçmez.</p>
+  </aside>
+
+  <p id="hata" role="alert" hidden>3B görünüm açılamadı. İnternet bağlantınızı kontrol edip sayfayı yenileyin.</p>
+
+  <div id="panel">
+    <button id="panelGizle" type="button" aria-expanded="true" aria-controls="panelIcerik">▾ Paneli küçült</button>
+    <div id="panelIcerik">
+      <p id="ozet" aria-live="polite" hidden></p>
+      <div id="katlar" class="secim" role="group" aria-label="Yeni binada kat sayısı" hidden>
+        <button type="button" data-anahtar="kat" data-deger="6">Aynı kat</button>
+        <button type="button" data-anahtar="kat" data-deger="6g">Z+6 geniş</button>
+        <button type="button" data-anahtar="kat" data-deger="ab">İki blok (A+B)</button>
+        <button type="button" data-anahtar="kat" data-deger="7">1 kat fazla</button>
+        <button type="button" data-anahtar="kat" data-deger="8">2 kat fazla</button>
+        <button type="button" data-anahtar="kat" data-deger="8t">Z+8 · 1 m telafili</button>
+      </div>
+      <div id="otoparklar" class="secim" role="group" aria-label="Kapalı otopark" hidden>
+        <button type="button" data-anahtar="otopark" data-deger="yok">Otoparksız</button>
+        <button type="button" data-anahtar="otopark" data-deger="bina">Bina altı</button>
+        <button type="button" data-anahtar="otopark" data-deger="parsel">Parsel geneli</button>
+      </div>
+      <nav class="secim" aria-label="Kamera açıları">
+        <button type="button" data-aci="cadde" aria-pressed="true">Cadde</button>
+        <button type="button" data-aci="on" aria-pressed="false">Ön cephe</button>
+        <button type="button" data-aci="kus" aria-pressed="false">Kuş bakışı</button>
+        <button type="button" data-aci="tur" aria-pressed="false">360° tur</button>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<script>
+  addEventListener('error', (e) => {
+    if (e.target && e.target.tagName === 'IMG') return;
+    document.getElementById('hata').hidden = false;
+  }, true);
+  addEventListener('unhandledrejection', () => { document.getElementById('hata').hidden = false; });
+</script>
+<script src="planveri.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

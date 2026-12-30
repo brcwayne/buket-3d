@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buket Apartmanı · Kat planı</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sayfa">
+<main class="plan">
+  <p><a class="geri" href="index.html">‹ 3B görünüm</a></p>
+  <h1>Kat planı denemesi</h1>
+  <p class="not">Senaryo ve kat seçin, sonra planda bir daireye dokunarak daire tipini değiştirin. Balkonlar hariç net metrekareler sağda (telefonda altta) anında güncellenir. <b>Z+6 geniş</b> senaryosu İBB <code>04.1297</code> md. 2 tabanda %20 hakkının <code>K B.2.1</code> ve B Blok protokolüyle onaylanması varsayımına dayanır. <b>Z+7 geniş</b> taslağı ayrıca kat ilavesiyle taban büyütmesinin birlikte kullanılabileceğini varsayar; bu teyit edilmedi.</p>
+
+  <div id="senaryoSec" class="secim" role="group" aria-label="Bina kat senaryosu">
+    <button type="button" data-senaryo="6" aria-pressed="true">Mevcut (Z+6)</button>
+    <button type="button" data-senaryo="6y" aria-pressed="false">Z+6 yeni bina · 2 asansör</button>
+    <button type="button" data-senaryo="6yg" aria-pressed="false">Z+6 yeni · güneye 1,2 m</button>
+    <button type="button" data-senaryo="6g" aria-pressed="false">Z+6 geniş · 5 daire</button>
+    <button type="button" data-senaryo="ab" aria-pressed="false">İki blok (A+B)</button>
+    <button type="button" data-senaryo="6g4" aria-pressed="false">Z+6 geniş · 4 daire</button>
+    <button type="button" data-senaryo="7" aria-pressed="false">1 kat fazla (Z+7)</button>
+    <button type="button" data-senaryo="7t" aria-pressed="false">1 kat fazla · 1 m telafili</button>
+    <button type="button" data-senaryo="7g" aria-pressed="false">1 kat fazla + geniş</button>
+    <button type="button" data-senaryo="8" aria-pressed="false">2 kat fazla (Z+8)</button>
+    <button type="button" data-senaryo="8t" aria-pressed="false">Z+8 · 1 m telafili</button>
+    <button type="button" data-senaryo="8tk" aria-pressed="false">Z+8 · 1 m telafili · karma</button>
+  </div>
+  <p id="senaryoNot" class="not"></p>
+
+  <div id="katSec" class="secim" role="group" aria-label="Kat"></div>
+  <p id="durum" aria-live="polite"></p>
+
+  <div class="planKutu">
+    <svg id="kat" viewBox="10 15 1800 1855" role="group" aria-label="Seçili katın planı"></svg>
+    <aside id="alanPanel" aria-label="Daire net metrekareleri"></aside>
+  </div>
+
+  <h2>Bütün katlar</h2>
+  <table id="ozetTablo">
+    <thead></thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Kat kat farklı olabilir mi?</h2>
+  <ul>
+    <li><b>En büyük belirsizlik: arka duvar.</b> Bina arkada sınıra <code>~0,65 m</code>; buradaki bütün yeni bina seçenekleri bu duvarın yerinde kalacağını varsayar. Bugünkü mesafe kurallarına göre çekilmek zorunlu olursa ve güneye kayılamazsa kayıp kabaca Z+6’da <code>%22</code>, telafili Z+7’de <code>%31</code> olur. İlk sorulacak soru budur.</li>
+    <li><b>Olabilir:</b> bina yıkılıp yeniden yapılacağı için iç duvarlar kat kat farklı çizilebilir.</li>
+    <li><b>Aynı kalır:</b> merdiven, asansör, kolonlar, banyo ve tuvaletlerin yeri ve dış cephe çizgisi.</li>
+    <li><b>Eksik bölüm:</b> A Blok tapuda <b>29 bağımsız bölüm</b> görünüyor; 24 daire + 4 dükkân = 28 eder. 1991 projesinde zemin katta, dükkânların yanında ayrı bir konut çizilidir. Tapu kaydından teyit edilip bu bölümün yeni binadaki karşılığı ayrıca kararlaştırılmalıdır (zemin dükkân, üst katta daire, belediye izniyle zemin konut ya da sözleşmede bedel).</li>
+    <li><b>Z+6 geniş (+3,9 m güneye) &amp; B Blok durumu:</b> İBB <code>04.1297</code> (13.11.2026) md. 2 tabanda %20 hakkını (parselde ≤%60) tanımlar; ancak <code>K B.2.1</code> ile uyumu Karşıyaka İmar'dan yazılı teyit edilmelidir. 759 yapı listesinde (<code>9006214</code> s. 1–6) <b>yalnız A Blok (No: 69, Sıra 35)</b> yer alır; <b>B Blok (No: 67, Z+4, 21 BB) listede yoktur</b>. Bu nedenle güneye +3,9 m büyüme veya ortak bodrum için B Blok onayı (KMK md. 19) ya da ifraz (6306 md. 15/7-ç) gerekir.</li>
+    <li><b>1 kat fazla + geniş (Z+7, taslak):</b> bir kat ilavesi ile güneye <code>~3,4 m</code> genişleme birlikte: 28 daire, ön <code>~86 m²</code>, arka <code>~83 m²</code> net, hepsi 3+1. Kesin sayılabilmesi için: (1) İBB <code>04.1297</code> md. 2 ek alanın “en fazla iki kat ilave edilerek <b>veya</b> taban alanında” kullanılacağını yazıyor; ikisinin birlikte olabileceğini ve <code>K B.2.1</code> ile uyumunu Karşıyaka İmar yazılı teyit etmeli. (2) Arka duvar bugünkü yerinde kalmalı; arkadan 4,5 m çekilmek gerekirse daireler <code>~65–68 m²</code> dolayına iner. (3) Ortak bahçeye büyüme için B Blok onayı ya da ifraz gerekir. Zemin + 7'de yan bahçe mesafesi <code>4,5 m</code>'ye çıktığı için genişleme <code>3,9 m</code> değil <code>3,4 m</code> alındı.</li>
+    <li><b>Otopark &amp; 120 m² brüt eşiği:</b> Ek-1 hesabı <b>bağımsız bölüm brüt alanı</b> üzerindendir (<code>&lt;80 m²</code>: 3 daireye 1, <code>80–120</code>: 2 daireye 1, <code>≥120</code>: her daireye 1). <b>Z+6 geniş · 4 daire</b> (<code>~121–126 m²</code> brüt) bu eşiği aşıp konut otoparkını <b>2 katına (12 → 24 araç)</b> çıkarır; <b>5 dairede</b> satılık 1+1 <code>&lt;80 m²</code> brüt tutulduğunda ek yük yalnız <b>+2 araçtır</b>. <b>1 kat fazla + geniş</b>te daire içi balkonsuz <code>~93–97 m²</code> (balkonlu <code>~97–111</code>) olduğu için 2 daireye 1 diliminde kalması beklenir. <b>Teyit edin:</b> 4 daireli planda balkonsuz brüt <code>~116–119 m²</code>’dir; balkon brüte sayılmazsa 120 m² eşiği hiç aşılmaz. <code>07.11.2025</code> Sığınak Yönetmeliği md. 14/2 ile bodrum otoparkı sığınak vasfında yapılırsa ayrıca sığınak odası ayırma şartı aranmaz.</li>
+    <li><b>Kapalı çıkma yasağı (Z+7, Z+8, geniş olanı dahil):</b> Zemin hariç 7 kat ve üzerinde kapalı çıkma hâlâ yasaktır (<code>PAİY md. 5/30-b</code>). <code>12.08.2023</code> değişikliği zemin işyeri genel yasağını kaldırdı ve bu eşiği 4 kattan 7 kata çıkardı, <code>11.03.2025</code> değişikliği ise yalnız çıkma yapılabilen binalarda çerçeve şartını düzenledi. <code>Z+7/Z+8</code> şeması 1994 düzenine yaklaştırılarak (köşe salon + yanında <code>≥2,14 m</code> mutfak, çizimde <code>~1,2 m</code> holler (bazı oda ve holler asgari net ölçünün sınırında; mimar düzeltmeli), ayrılmış yangın merdiveni; her odaya antre ya da holden girilir) yeniden çizildi.</li>
+    <li><b>Yasağın telafisi:</b> Aynı madde, yasak yüzünden imar hakkı kullanılamıyorsa binayı kolon ve perdeyle (temele kadar) bahçeye en fazla <code>1 m</code> taşımaya izin verir. Arkada bahçe 2 m’den dar olduğu için olmaz; yola bakan iki cephede (bahçe <code>5 m</code>) olabilir: üst katlarda kat başına en çok <code>~40 m²</code>, zeminde bu şeridin önü açık kalır. <code>Z+7</code>’de eksik kalan alanın bir kısmını ya da çoğunu geri getirebilir; <code>Z+8</code>’de alan hakkı zaten büyük ölçüde dolar. Karşıyaka İmar’ın yazılı teyidi gerekir. <b>1 kat fazla · 1 m telafili</b> seçeneğinde çizildi: ön <code>~78 m²</code>, arka <code>~75 m²</code> net. <b>Z+8 · 1 m telafili</b> (32 daire, 4’lü plan) ve <b>Z+8 · 1 m telafili · karma</b> (24 büyük 3+1 <code>~84–87 m²</code> + 8 satılık 1+1 <code>~50 m²</code>, B Blok onayı gerektirmez) ayrı sekmelerde çizildi; bu seçeneklerde toplam alan <code>+%20</code> tavanına yaklaştığından 1992 ruhsatlı m² ve Karşıyaka İmar yazılı teyidi şarttır. <code>Z+7</code>’de 6306 riskli yapılar için yasaktan muafiyet de kalmadı (süresi <code>31.12.2025</code>’te doldu).</li>
+    <li><b>Çekirdek ve gün ışığı:</b> 20'den fazla dairede en az <b>2 asansör</b> zorunludur (<code>PAİY md. 34/4</code>). PAİY md. 32 gereği oturma ve yatak odaları doğrudan dışarıdan ışık almalıdır. <code>Z+6 geniş</code>, <code>Z+7</code> (dar ve geniş) ve <code>Z+8</code> şemalarında bütün salon, oda ve kapalı mutfakların penceresi vardır (satılık 1+1'in mutfağı salona açıktır). Geniş planlarda arkadaki orta boşluk ışıklıktır; <code>Z+7/Z+8</code> şemalarında arka dairelerin yemek alanı salona açıktır ve penceresizdir.</li>
+  </ul>
+  <p class="not">Net alanlar balkonlar hariç oda, salon, mutfak, antre, hol, banyo, WC, çalışma ve kiler toplamıdır. Z+6 ölçüleri 1991/1994 mimari projesinden okunmuştur. <code>Z+6 geniş</code>, <code>Z+7</code> ve <code>Z+8</code> çizimleri kaba konsept şemalardır (<code>70,9 px/m</code>, net duvar payı <code>×0,89</code>); mimar, statikçi, itfaiye ve belediye onayı gerekir.</p>
+</main>
+<script src="planveri.js"></script>
+<script src="plan.js"></script>
+</body>
+</html>
